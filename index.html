@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إذاعة القران الكريم من القاهرة - بث مباشر</title>
+    <meta name="description" content="بث مباشر لإذاعة القرآن الكريم من القاهرة، استمع للقرآن الكريم بجودة عالية.">
+    
+    <!-- استدعاء مكتبة Tailwind CSS للتنسيق -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- استدعاء الخطوط العربية من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- استدعاء مكتبة الأيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* إعدادات الخطوط والألوان المخصصة */
+        :root {
+            --primary-gold: #c5a059;
+            --deep-green: #1a4d2e;
+            --cream-bg: #fdfbf7;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--deep-green);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* خلفية زخرفية إسلامية باستخدام CSS فقط */
+        .islamic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #1a4d2e;
+            background-image: 
+                radial-gradient(#c5a059 1px, transparent 1px),
+                radial-gradient(#c5a059 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .title-font {
+            font-family: 'Amiri', serif;
+            line-height: 1.4;
+        }
+
+        /* تأثير الزجاج للكارت */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* زر التشغيل النابض */
+        .play-btn-shadow {
+            box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.7);
+            animation: pulse-gold 2s infinite;
+        }
+
+        @keyframes pulse-gold {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.7);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 20px rgba(197, 160, 89, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(197, 160, 89, 0);
+            }
+        }
+
+        /* شريط الصوت المخصص */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: var(--primary-gold);
+            cursor: pointer;
+            margin-top: -6px;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #e2e8f0;
+            border-radius: 2px;
+        }
+
+        /* حركة مؤشر البث المباشر */
+        .live-indicator {
+            animation: blink 2s cubic-bezier(.4, 0, .6, 1) infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .rotating {
+            animation: spin 10s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="selection:bg-yellow-200 selection:text-green-900">
+
+    <!-- الخلفية الزخرفية -->
+    <div class="islamic-bg"></div>
+
+    <!-- الحاوية الرئيسية -->
+    <main class="relative z-10 w-full max-w-md p-6">
+        
+        <!-- الكارت الرئيسي -->
+        <div class="glass-card rounded-3xl p-8 text-center border-t-4 border-[#c5a059] relative overflow-hidden">
+            
+            <!-- زخرفة علوية بسيطة -->
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-transparent via-[#c5a059] to-transparent opacity-50"></div>
+
+            <!-- مؤشر البث المباشر -->
+            <div class="flex justify-center mb-6">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-100 shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-red-500 live-indicator"></span>
+                    <span class="text-xs font-bold text-red-600 tracking-wider">LIVE | مباشر</span>
+                </span>
+            </div>
+
+            <!-- صورة / أيقونة القناة -->
+            <div class="mb-8 relative inline-block group">
+                <div class="w-40 h-40 mx-auto rounded-full border-4 border-[#c5a059] p-1 shadow-xl bg-white flex items-center justify-center relative z-10">
+                   <!-- استخدام SVG داخلي لضمان الظهور دائماً -->
+                   <svg class="w-24 h-24 text-[#1a4d2e]" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L1 21h22L12 2zm0 3.8L19.2 19H4.8L12 5.8zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z"/> 
+                        <!-- أيقونة مسجد مبسطة -->
+                        <path d="M12,2 C12,2 4,12 4,12 L4,22 L20,22 L20,12 C20,12 12,2 12,2 Z M10,18 L10,14 L14,14 L14,18 L10,18 Z M16,18 L16,14 C16,12.895 15.105,12 14,12 L10,12 C8.895,12 8,12.895 8,14 L8,18 L6,18 L6,12.5 L12,5 L18,12.5 L18,18 L16,18 Z" fill="currentColor"/>
+                   </svg>
+                </div>
+                <!-- دائرة زخرفية خلفية -->
+                <div class="absolute inset-0 rounded-full border border-[#c5a059] border-dashed opacity-50 scale-110 rotating z-0"></div>
+            </div>
+
+            <!-- العناوين -->
+            <div class="mb-8 space-y-2">
+                <h1 class="text-3xl font-bold text-[#1a4d2e] title-font drop-shadow-sm">إذاعة القران الكريم</h1>
+                <p class="text-[#c5a059] font-medium text-lg title-font">من القاهرة</p>
+                <div class="w-16 h-1 bg-[#c5a059] mx-auto rounded-full mt-4 opacity-30"></div>
+            </div>
+
+            <!-- عنصر الصوت المخفي -->
+            <!-- ملاحظة: تم استخدام الرابط الذي زودتني به -->
+            <audio id="quranRadio" preload="none">
+                <source src="https://n13.radiojar.com/8s5u5tpdtwzuv?rj-ttl=5&rj-tok=AAABk6shqpUAmERj_dQaKuFSRw" type="audio/mpeg">
+                المتصفح الخاص بك لا يدعم تشغيل الصوت.
+            </audio>
+
+            <!-- أزرار التحكم -->
+            <div class="flex flex-col items-center gap-6">
+                
+                <!-- زر التشغيل الرئيسي -->
+                <button id="playBtn" onclick="togglePlay()" class="w-20 h-20 rounded-full bg-[#1a4d2e] text-[#c5a059] flex items-center justify-center text-3xl transition-all duration-300 hover:bg-[#143d24] focus:outline-none play-btn-shadow active:scale-95">
+                    <i class="fas fa-play pl-1" id="playIcon"></i>
+                </button>
+                
+                <p id="statusText" class="text-sm text-gray-500 font-medium h-5">اضغط للتشغيل</p>
+
+                <!-- التحكم في الصوت -->
+                <div class="w-full max-w-[200px] flex items-center gap-3 text-gray-400 mt-2">
+                    <i class="fas fa-volume-down text-xs"></i>
+                    <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.8" oninput="setVolume(this.value)">
+                    <i class="fas fa-volume-up text-xs"></i>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- تذييل الصفحة -->
+        <footer class="mt-8 text-center text-[#c5a059] text-opacity-80 text-sm">
+            <p class="title-font">"الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ اللَّهِ"</p>
+            <div class="mt-2 text-xs opacity-60 font-sans">
+                &copy; تم التصميم لوجه الله تعالى
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        const audio = document.getElementById('quranRadio');
+        const playBtn = document.getElementById('playBtn');
+        const playIcon = document.getElementById('playIcon');
+        const statusText = document.getElementById('statusText');
+        const volumeSlider = document.getElementById('volumeSlider');
+        let isPlaying = false;
+
+        // دالة تشغيل / إيقاف البث
+        function togglePlay() {
+            if (isPlaying) {
+                audio.pause();
+                playIcon.classList.remove('fa-pause');
+                playIcon.classList.add('fa-play');
+                playIcon.classList.add('pl-1'); // لتوسط أيقونة التشغيل
+                playBtn.classList.add('play-btn-shadow'); // إعادة النبض عند التوقف للفت الانتباه
+                statusText.textContent = "تم الإيقاف المؤقت";
+                statusText.classList.remove('text-[#1a4d2e]');
+                statusText.classList.add('text-gray-500');
+                isPlaying = false;
+            } else {
+                // محاولة التشغيل
+                statusText.textContent = "جاري الاتصال...";
+                
+                const playPromise = audio.play();
+
+                if (playPromise !== undefined) {
+                    playPromise.then(_ => {
+                        // نجاح التشغيل
+                        playIcon.classList.remove('fa-play');
+                        playIcon.classList.remove('pl-1');
+                        playIcon.classList.add('fa-pause');
+                        playBtn.classList.remove('play-btn-shadow'); // إيقاف النبض أثناء التشغيل للراحة
+                        statusText.textContent = "يتم التشغيل الآن.. استمع بقلبك";
+                        statusText.classList.remove('text-gray-500');
+                        statusText.classList.add('text-[#1a4d2e]');
+                        isPlaying = true;
+                    })
+                    .catch(error => {
+                        // فشل التشغيل (غالباً بسبب إعدادات المتصفح)
+                        console.error("Error playing audio:", error);
+                        statusText.textContent = "حدث خطأ، حاول مرة أخرى";
+                        isPlaying = false;
+                    });
+                }
+            }
+        }
+
+        // دالة التحكم في الصوت
+        function setVolume(val) {
+            audio.volume = val;
+        }
+
+        // التعامل مع حالة انتهاء التحميل أو انقطاع البث
+        audio.onwaiting = () => {
+            statusText.textContent = "جاري التحميل...";
+        };
+        
+        audio.onplaying = () => {
+             if(isPlaying) statusText.textContent = "بث مباشر - استمع بقلبك";
+        };
+
+        audio.onerror = () => {
+            statusText.textContent = "عذراً، البث غير متاح حالياً";
+            statusText.classList.add('text-red-500');
+            isPlaying = false;
+            playIcon.classList.remove('fa-pause');
+            playIcon.classList.add('fa-play');
+        };
+
+        // التأكد من ضبط الصوت عند البدء
+        audio.volume = volumeSlider.value;
+
+    </script>
+</body>
+</html>
